@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>হিসাববিজ্ঞান ১ম পত্র - অধ্যায় ১ (১৬ থিওরি + প্রো ক্যালকুলেটর + ৩৫ ম্যাথ + ৫০ MCQ + ৫০ SQ)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-content">
+      <h1>📊 হিসাববিজ্ঞান ১ম পত্র (Class 11 - NCTB)</h1>
+      <p>অধ্যায় ১: হিসাববিজ্ঞান পরিচিতি — ১৬ বিস্তারিত থিওরি, প্রো ক্যালকুলেটর, ৩৫ ম্যাথ ও সমাধান, ৫০ MCQ ও ৫০ SQ</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="থিওরি, ম্যাথ, MCQ বা SQ-এর যেকোনো শব্দ দিয়ে খুঁজুন..." />
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theory">📚 বিস্তারিত থিওরি (১৬)</button>
+    <button class="tab-btn" data-tab="solver">🧮 প্রো ক্যালকুলেটর</button>
+    <button class="tab-btn" data-tab="math">✍️ ৩৫ ম্যাথ ও সমাধান</button>
+    <button class="tab-btn" data-tab="mcq">🎯 ৫০টি MCQ</button>
+    <button class="tab-btn" data-tab="sq">📝 ৫০টি SQ</button>
+    <button class="tab-btn" data-tab="bookmarks">⭐ সেভ করা (<span id="bookmark-count">0</span>)</button>
+  </nav>
+
+  <main class="container">
+    <!-- ট্যাব ১: বিস্তারিত থিওরি -->
+    <section id="theory" class="tab-content active">
+      <div id="theory-list" class="card-grid"></div>
+    </section>
+
+    <!-- ট্যাব ২: প্রো ক্যালকুলেটর -->
+    <section id="solver" class="tab-content">
+      <div class="solver-card">
+        <h2>🧮 হিসাব সমীকরণ ও লেনদেন বিশ্লেষণ ক্যালকুলেটর</h2>
+        <p class="hint">নিচের ৪টি টুলের যেকোনোটি ব্যবহার করে হিসাব সমীকরণ যাচাই, লেনদেনের প্রভাব বা অজানা মান বের করুন:</p>
+
+        <div class="calc-tabs">
+          <button class="sub-btn active" onclick="switchCalc('basic', this)">১. মৌলিক সমীকরণ (A = L + OE)</button>
+          <button class="sub-btn" onclick="switchCalc('extended', this)">২. মালিকানাস্বত্ব ও লাভ/ক্ষতি</button>
+          <button class="sub-btn" onclick="switchCalc('tx', this)">৩. লেনদেন প্রভাব ও Dr/Cr ল্যাব</button>
+          <button class="sub-btn" onclick="switchCalc('capital', this)">৪. প্রারম্ভিক মূলধন নির্ণয়</button>
+        </div>
+
+        <!-- ১. মৌলিক সমীকরণ -->
+        <div id="calc-basic" class="calc-panel active">
+          <div class="input-group">
+            <label>মোট সম্পদ (Assets - A) টাকা:</label>
+            <input type="number" id="inp-a" placeholder="অজানা হলে ফাঁকা রাখুন (যেমন: 500000)" />
+          </div>
+          <div class="input-group">
+            <label>মোট দায় (Liabilities - L) টাকা:</label>
+            <input type="number" id="inp-l" placeholder="অজানা হলে ফাঁকা রাখুন (যেমন: 180000)" />
+          </div>
+          <div class="input-group">
+            <label>মালিকানাস্বত্ব (Owner's Equity - OE) টাকা:</label>
+            <input type="number" id="inp-oe" placeholder="অজানা হলে ফাঁকা রাখুন (যেমন: 320000)" />
+          </div>
+          <button class="primary-btn" onclick="solveBasicEquation()">হিসাব করুন</button>
+          <button class="secondary-btn" onclick="clearInputs(['inp-a','inp-l','inp-oe'], 'basic-result')">মুছুন</button>
+          <div id="basic-result" class="result-box hidden"></div>
+        </div>
+
+        <!-- ২. মালিকানাস্বত্ব ও লাভ/ক্ষতি -->
+        <div id="calc-extended" class="calc-panel">
+          <div class="input-group">
+            <label>প্রারম্ভিক মূলধন (Capital - C) টাকা:</label>
+            <input type="number" id="inp-c" placeholder="যেমন: 200000" />
+          </div>
+          <div class="input-group">
+            <label>মোট আয় (Revenue - R) টাকা:</label>
+            <input type="number" id="inp-r" placeholder="যেমন: 85000" />
+          </div>
+          <div class="input-group">
+            <label>মোট ব্যয় (Expense - E) টাকা:</label>
+            <input type="number" id="inp-e" placeholder="যেমন: 35000" />
+          </div>
+          <div class="input-group">
+            <label>উত্তোলন (Drawings - D) টাকা:</label>
+            <input type="number" id="inp-d" placeholder="যেমন: 15000" />
+          </div>
+          <button class="primary-btn" onclick="solveExtendedOE()">বিশ্লেষণ দেখুন</button>
+          <button class="secondary-btn" onclick="clearInputs(['inp-c','inp-r','inp-e','inp-d'], 'ext-result')">মুছুন</button>
+          <div id="ext-result" class="result-box hidden"></div>
+        </div>
+
+        <!-- ৩. লেনদেন প্রভাব ও Dr/Cr সিমুলেটর -->
+        <div id="calc-tx" class="calc-panel">
+          <div class="input-group">
+            <label>লেনদেনের ধরন নির্বাচন করুন:</label>
+            <select id="tx-type" class="select-input">
+              <option value="cash_capital">নগদ টাকা নিয়ে ব্যবসা শুরু</option>
+              <option value="credit_purchase">ধারে (বাকিতে) পণ্য ক্রয়</option>
+              <option value="cash_purchase">নগদে পণ্য ক্রয়</option>
+              <option value="cash_sale">নগদে পণ্য বা সেবা বিক্রয়</option>
+              <option value="credit_sale">বাকিতে পণ্য বা সেবা বিক্রয়</option>
+              <option value="drawing_cash">ব্যক্তিগত প্রয়োজনে নগদ উত্তোলন</option>
+              <option value="bank_loan">ব্যাংক হতে ঋণ গ্রহণ</option>
+              <option value="pay_expense">ভাড়া বা বেতন নগদে পরিশোধ</option>
+              <option value="collect_debtor">দেনাদার হতে নগদ আদায়</option>
+              <option value="pay_creditor">পাওনাদারকে নগদ পরিশোধ</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>লেনদেনের টাকার পরিমাণ:</label>
+            <input type="number" id="tx-amount" placeholder="যেমন: 25000" />
+          </div>
+          <button class="primary-btn" onclick="simulateTransaction()">প্রভাব ও Dr/Cr দেখুন</button>
+          <button class="secondary-btn" onclick="clearInputs(['tx-amount'], 'tx-result')">মুছুন</button>
+          <div id="tx-result" class="result-box hidden"></div>
+        </div>
+
+        <!-- ৪. প্রারম্ভিক মূলধন নির্ণয় -->
+        <div id="calc-capital" class="calc-panel">
+          <div class="input-group">
+            <label>সমাপনী মালিকানাস্বত্ব / মূলধন (Ending OE) টাকা:</label>
+            <input type="number" id="cap-end" placeholder="যেমন: 350000" />
+          </div>
+          <div class="input-group">
+            <label>নিট লাভ (Net Profit) টাকা (নিট ক্ষতি হলে মাইনাস চিহ্ন দিন, যেমন -20000):</label>
+            <input type="number" id="cap-profit" placeholder="যেমন: 70000" />
+          </div>
+          <div class="input-group">
+            <label>উত্তোলন (Drawings) টাকা:</label>
+            <input type="number" id="cap-draw" placeholder="যেমন: 20000" />
+          </div>
+          <button class="primary-btn" onclick="solveOpeningCapital()">প্রারম্ভিক মূলধন বের করুন</button>
+          <button class="secondary-btn" onclick="clearInputs(['cap-end','cap-profit','cap-draw'], 'cap-result')">মুছুন</button>
+          <div id="cap-result" class="result-box hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ট্যাব ৩: ৩৫ ম্যাথ ও সমাধান -->
+    <section id="math" class="tab-content">
+      <div class="sq-card-wrap">
+        <div class="sq-top-bar">
+          <div>
+            <h2>✍️ অধ্যায় ১: ৩৫টি প্র্যাকটিস ম্যাথ ও ধাপে ধাপে সমাধান</h2>
+            <p class="small-note">লেনদেন চিহ্নিতকরণ, হিসাব সমীকরণ (A = L + OE), Tabular প্রভাব ও নিট লাভ/মূলধন নির্ণয়ের ৩৫টি ম্যাথ।</p>
+          </div>
+          <div>
+            <button class="primary-btn" onclick="toggleAllMath(true)">সব সমাধান দেখুন</button>
+            <button class="secondary-btn" onclick="toggleAllMath(false)">সব সমাধান লুকান</button>
+          </div>
+        </div>
+        <div id="math-list" class="math-stack"></div>
+      </div>
+    </section>
+
+    <!-- ট্যাব ৪: ৫০টি MCQ -->
+    <section id="mcq" class="tab-content">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <div>
+            <h2>🎯 অধ্যায় ১: ৫০টি MCQ প্র্যাকটিস ও সেলফ-টেস্ট</h2>
+            <p class="small-note">যেকোনো অপশনে ক্লিক করলে সাথে সাথে সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন।</p>
+          </div>
+          <div class="quiz-controls">
+            <span id="mcq-score" class="score-badge">স্কোর: 0 / 50</span>
+            <button class="secondary-btn" onclick="resetMcq()">রিসেট করুন</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterMcq('all', this)">সবগুলো (৫০)</button>
+          <button class="filter-btn" onclick="filterMcq('unanswered', this)">উত্তর দেওয়া হয়নি</button>
+          <button class="filter-btn" onclick="filterMcq('wrong', this)">ভুল করাগুলো</button>
+        </div>
+        <div id="mcq-container"></div>
+      </div>
+    </section>
+
+    <!-- ট্যাব ৫: ৫০টি SQ -->
+    <section id="sq" class="tab-content">
+      <div class="sq-card-wrap">
+        <div class="sq-top-bar">
+          <div>
+            <h2>📝 অধ্যায় ১: ৫০টি সংক্ষিপ্ত ও কাঠামোবদ্ধ প্রশ্ন (SQ)</h2>
+            <p class="small-note">জ্ঞানমূলক, অনুধাবনমূলক ও প্রয়োগভিত্তিক প্রশ্ন ও আদর্শ উত্তর।</p>
+          </div>
+          <div>
+            <button class="primary-btn" onclick="toggleAllSq(true)">সব উত্তর দেখুন</button>
+            <button class="secondary-btn" onclick="toggleAllSq(false)">সব উত্তর লুকান</button>
+          </div>
+        </div>
+        <div id="sq-container" class="sq-stack"></div>
+      </div>
+    </section>
+
+    <!-- ট্যাব ৬: বুকমার্ক -->
+    <section id="bookmarks" class="tab-content">
+      <div id="bookmark-list" class="card-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
